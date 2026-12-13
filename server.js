@@ -12,6 +12,14 @@
 
 const path = require('node:path');
 const express = require('express');
+const { version: packageVersion } = require('./package.json');
+
+// Build version reported by GET /version. A build/deploy pipeline can inject
+// the exact build identifier via APP_VERSION; otherwise the package.json
+// version is used.
+function getVersion() {
+  return process.env.APP_VERSION || packageVersion;
+}
 
 function createApp() {
   const app = express();
@@ -19,6 +27,10 @@ function createApp() {
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
+  });
+
+  app.get('/version', (_req, res) => {
+    res.json({ version: getVersion() });
   });
 
   return app;
@@ -36,4 +48,4 @@ if (require.main === module) {
   start();
 }
 
-module.exports = { createApp, start };
+module.exports = { createApp, start, getVersion };
