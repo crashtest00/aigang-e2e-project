@@ -12,6 +12,7 @@
 
 const path = require('node:path');
 const express = require('express');
+const { version } = require('./package.json');
 
 function createApp() {
   const app = express();
@@ -19,6 +20,13 @@ function createApp() {
 
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
+  });
+
+  // Build version, sourced from package.json so it always matches the
+  // deployed artifact. Unauthenticated by design: operators use it to
+  // confirm which build is live.
+  app.get('/version', (_req, res) => {
+    res.json({ version });
   });
 
   return app;
