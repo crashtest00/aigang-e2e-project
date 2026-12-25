@@ -1,2 +1,2 @@
-// Fixed text written by the scripted stand-in of the Parallel Agents rehearsal (no model was called).
-export const usersVersion = 'a45f76e1-596f-5863-b182-639f585e171a';
+// Fixed text written by the driver of the Parallel Agents rehearsal: the other side of the staged conflict.
+export const usersVersion = 'staged-r4-e';
