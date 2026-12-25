@@ -274,7 +274,7 @@ pipeline {
         sh '''
           AUTO_MERGE=$(gh pr view "$CHANGE_ID" --json autoMergeRequest --jq '.autoMergeRequest != null')
           if [ "$AUTO_MERGE" != "true" ]; then
-            gh pr merge "$CHANGE_ID" --squash --auto --subject "$CHANGE_TITLE (#$CHANGE_ID)"
+            gh pr merge "$CHANGE_ID" --squash --auto --subject "$CHANGE_TITLE (#$CHANGE_ID)" || { sleep 12; gh pr merge "$CHANGE_ID" --squash --auto --subject "$CHANGE_TITLE (#$CHANGE_ID)"; } || { sleep 25; gh pr merge "$CHANGE_ID" --squash --auto --subject "$CHANGE_TITLE (#$CHANGE_ID)"; }
           else
             echo "auto-merge already queued for PR #$CHANGE_ID"
           fi
