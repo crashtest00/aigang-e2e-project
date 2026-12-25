@@ -1,2 +1,2 @@
 // Fixed text written by the scripted stand-in of the Parallel Agents rehearsal (no model was called).
-export const pageVersion = '4fd6815d-27b9-59d5-96f6-e798785ccc12';
+export const pageVersion = '00c3a3e7-ece0-5dc9-9d5f-8da68dbbe053';
